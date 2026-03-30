@@ -1,45 +1,45 @@
-# Design System Reference
+# 设计系统参考
 
-Complete CSS design tokens for the course. Copy this entire `:root` block into the course HTML and adapt the accent color to suit the project's personality.
+课程使用的完整 CSS 设计令牌。将整个 `:root` 代码块复制到课程 HTML 中，并根据项目气质调整强调色。
 
-## Table of Contents
-1. [Color Palette](#color-palette)
-2. [Typography](#typography)
-3. [Spacing & Layout](#spacing--layout)
-4. [Shadows & Depth](#shadows--depth)
-5. [Animations & Transitions](#animations--transitions)
-6. [Navigation & Progress](#navigation--progress)
-7. [Module Structure](#module-structure)
-8. [Responsive Breakpoints](#responsive-breakpoints)
-9. [Scrollbar & Background](#scrollbar--background)
+## 目录
+1. [配色方案](#配色方案)
+2. [排版](#排版)
+3. [间距与布局](#间距与布局)
+4. [阴影与层次](#阴影与层次)
+5. [动画与过渡](#动画与过渡)
+6. [导航与进度](#导航与进度)
+7. [模块结构](#模块结构)
+8. [响应式断点](#响应式断点)
+9. [滚动条与背景](#滚动条与背景)
 
 ---
 
-## Color Palette
+## 配色方案
 
 ```css
 :root {
-  /* --- BACKGROUNDS --- */
-  --color-bg:             #FAF7F2;       /* warm off-white, like aged paper */
-  --color-bg-warm:        #F5F0E8;       /* slightly warmer for alternating modules */
-  --color-bg-code:        #1E1E2E;       /* deep indigo-charcoal for code blocks */
-  --color-text:           #2C2A28;       /* dark charcoal, easy on eyes */
-  --color-text-secondary: #6B6560;       /* warm gray for secondary text */
-  --color-text-muted:     #9E9790;       /* muted for timestamps, labels */
-  --color-border:         #E5DFD6;       /* subtle warm border */
-  --color-border-light:   #EEEBE5;       /* even lighter border */
-  --color-surface:        #FFFFFF;       /* card surfaces */
-  --color-surface-warm:   #FDF9F3;       /* warm card surface */
+  /* --- 背景 --- */
+  --color-bg:             #FAF7F2;       /* 温暖的米白，像旧纸张 */
+  --color-bg-warm:        #F5F0E8;       /* 更暖一点，用于模块交替背景 */
+  --color-bg-code:        #1E1E2E;       /* 代码块使用的深靛灰 */
+  --color-text:           #2C2A28;       /* 易读的深炭灰 */
+  --color-text-secondary: #6B6560;       /* 次级暖灰色文本 */
+  --color-text-muted:     #9E9790;       /* 时间戳、标签等更弱文本 */
+  --color-border:         #E5DFD6;       /* 柔和暖边框 */
+  --color-border-light:   #EEEBE5;       /* 更浅的边框 */
+  --color-surface:        #FFFFFF;       /* 卡片表面 */
+  --color-surface-warm:   #FDF9F3;       /* 偏暖的卡片表面 */
 
-  /* --- ACCENT (adapt per project — pick ONE bold color) ---
-     Default: vermillion. Alternatives: coral (#E06B56), teal (#2A7B9B),
-     amber (#D4A843), forest (#2D8B55). Avoid purple gradients. */
+  /* --- 强调色（按项目调整——只选一种醒目颜色） ---
+     默认：朱红。也可选：珊瑚 (#E06B56)、青蓝 (#2A7B9B)、
+     琥珀 (#D4A843)、森林绿 (#2D8B55)。避免紫色渐变。 */
   --color-accent:         #D94F30;
   --color-accent-hover:   #C4432A;
   --color-accent-light:   #FDEEE9;
   --color-accent-muted:   #E8836C;
 
-  /* --- SEMANTIC --- */
+  /* --- 语义色 --- */
   --color-success:        #2D8B55;
   --color-success-light:  #E8F5EE;
   --color-error:          #C93B3B;
@@ -47,74 +47,74 @@ Complete CSS design tokens for the course. Copy this entire `:root` block into t
   --color-info:           #2A7B9B;
   --color-info-light:     #E4F2F7;
 
-  /* --- ACTOR COLORS (assign to main components) ---
-     Each major "character" in the codebase gets a distinct color
-     for chat bubbles, diagrams, and highlights */
-  --color-actor-1:        #D94F30;       /* vermillion */
-  --color-actor-2:        #2A7B9B;       /* teal */
-  --color-actor-3:        #7B6DAA;       /* muted plum */
-  --color-actor-4:        #D4A843;       /* golden */
-  --color-actor-5:        #2D8B55;       /* forest */
+  /* --- 角色颜色（分配给主要组件） ---
+     每个主要“角色”都应该有独立颜色，
+     用于聊天气泡、图示和高亮。 */
+  --color-actor-1:        #D94F30;       /* 朱红 */
+  --color-actor-2:        #2A7B9B;       /* 青蓝 */
+  --color-actor-3:        #7B6DAA;       /* 柔和紫梅色 */
+  --color-actor-4:        #D4A843;       /* 金黄 */
+  --color-actor-5:        #2D8B55;       /* 森林绿 */
 }
 ```
 
-**Rules:**
-- Even-numbered modules use `--color-bg`, odd-numbered use `--color-bg-warm` (alternating backgrounds create visual rhythm)
-- Actor colors should be visually distinct from each other and from the accent
-- Code blocks always use `--color-bg-code` with light text
+**规则：**
+- 偶数模块使用 `--color-bg`，奇数模块使用 `--color-bg-warm`（交替背景能带来视觉节奏）
+- 角色颜色之间要足够区分，也要和强调色区分开
+- 代码块始终使用 `--color-bg-code`，并搭配浅色文字
 
 ---
 
-## Typography
+## 排版
 
 ```css
 :root {
-  /* --- FONTS ---
-     Display: bold, geometric, personality-driven. NOT Inter/Roboto/Arial.
-     Body: readable with character. NOT system fonts.
-     Mono: developer-friendly with clear character distinction. */
+  /* --- 字体 ---
+     标题：粗、几何感强、有个性。不要用 Inter/Roboto/Arial。
+     正文：可读性高，同时有辨识度。不要只用系统字体。
+     等宽：适合开发场景，字符要清晰易分辨。 */
   --font-display:  'Bricolage Grotesque', Georgia, serif;
   --font-body:     'DM Sans', -apple-system, sans-serif;
   --font-mono:     'JetBrains Mono', 'Fira Code', 'Consolas', monospace;
 
-  /* --- TYPE SCALE (1.25 ratio) --- */
-  --text-xs:   0.75rem;    /* 12px — labels, badges */
-  --text-sm:   0.875rem;   /* 14px — secondary text, code */
-  --text-base: 1rem;       /* 16px — body text */
-  --text-lg:   1.125rem;   /* 18px — lead paragraphs */
-  --text-xl:   1.25rem;    /* 20px — screen headings */
-  --text-2xl:  1.5rem;     /* 24px — sub-module titles */
-  --text-3xl:  1.875rem;   /* 30px — module subtitles */
-  --text-4xl:  2.25rem;    /* 36px — module titles */
-  --text-5xl:  3rem;       /* 48px — hero text */
-  --text-6xl:  3.75rem;    /* 60px — module numbers */
+  /* --- 字号比例（1.25） --- */
+  --text-xs:   0.75rem;    /* 12px — 标签、徽章 */
+  --text-sm:   0.875rem;   /* 14px — 次级文本、代码 */
+  --text-base: 1rem;       /* 16px — 正文 */
+  --text-lg:   1.125rem;   /* 18px — 导语段落 */
+  --text-xl:   1.25rem;    /* 20px — 屏幕标题 */
+  --text-2xl:  1.5rem;     /* 24px — 子模块标题 */
+  --text-3xl:  1.875rem;   /* 30px — 模块副标题 */
+  --text-4xl:  2.25rem;    /* 36px — 模块标题 */
+  --text-5xl:  3rem;       /* 48px — 首页主标题 */
+  --text-6xl:  3.75rem;    /* 60px — 模块编号 */
 
-  /* --- LINE HEIGHTS --- */
-  --leading-tight:  1.15;  /* headings */
-  --leading-snug:   1.3;   /* subheadings */
-  --leading-normal: 1.6;   /* body text */
-  --leading-loose:  1.8;   /* relaxed reading */
+  /* --- 行高 --- */
+  --leading-tight:  1.15;  /* 标题 */
+  --leading-snug:   1.3;   /* 小标题 */
+  --leading-normal: 1.6;   /* 正文 */
+  --leading-loose:  1.8;   /* 更舒展的阅读体验 */
 }
 ```
 
-**Google Fonts link (put in `<head>`):**
+**Google Fonts 链接（放进 `<head>`）：**
 ```html
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400;1,9..40,500&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 ```
 
-**Rules:**
-- Module numbers: `--text-6xl`, font-display, weight 800, `--color-accent` with 15% opacity
-- Module titles: `--text-4xl`, font-display, weight 700
-- Screen headings: `--text-xl` or `--text-2xl`, font-display, weight 600
-- Body text: `--text-base` or `--text-lg`, font-body, `--leading-normal`
-- Code: `--text-sm`, font-mono
-- Labels/badges: `--text-xs`, font-mono, uppercase, letter-spacing 0.05em
+**规则：**
+- 模块编号：`--text-6xl`、display 字体、字重 800、颜色为 `--color-accent` 且透明度 15%
+- 模块标题：`--text-4xl`、display 字体、字重 700
+- 屏幕标题：`--text-xl` 或 `--text-2xl`、display 字体、字重 600
+- 正文：`--text-base` 或 `--text-lg`、body 字体、`--leading-normal`
+- 代码：`--text-sm`、mono 字体
+- 标签/徽章：`--text-xs`、mono 字体、全大写、字间距 0.05em
 
 ---
 
-## Spacing & Layout
+## 间距与布局
 
 ```css
 :root {
@@ -131,8 +131,8 @@ Complete CSS design tokens for the course. Copy this entire `:root` block into t
   --space-20: 5rem;      /* 80px */
   --space-24: 6rem;      /* 96px */
 
-  --content-width:     800px;   /* standard reading width */
-  --content-width-wide: 1000px; /* for side-by-side layouts */
+  --content-width:     800px;   /* 标准阅读宽度 */
+  --content-width-wide: 1000px; /* 用于双栏布局 */
   --nav-height:        50px;
   --radius-sm:  8px;
   --radius-md:  12px;
@@ -141,10 +141,10 @@ Complete CSS design tokens for the course. Copy this entire `:root` block into t
 }
 ```
 
-**Module layout:**
+**模块布局：**
 ```css
 .module {
-  min-height: 100dvh;       /* fallback: 100vh */
+  min-height: 100dvh;       /* 回退：100vh */
   scroll-snap-align: start;
   padding: var(--space-16) var(--space-6);
   padding-top: calc(var(--nav-height) + var(--space-12));
@@ -157,7 +157,7 @@ Complete CSS design tokens for the course. Copy this entire `:root` block into t
 
 ---
 
-## Shadows & Depth
+## 阴影与层次
 
 ```css
 :root {
@@ -168,11 +168,11 @@ Complete CSS design tokens for the course. Copy this entire `:root` block into t
 }
 ```
 
-Use warm-tinted RGBA (44, 42, 40) — never pure black shadows.
+请使用带暖调的 RGBA（44, 42, 40），绝不要使用纯黑色阴影。
 
 ---
 
-## Animations & Transitions
+## 动画与过渡
 
 ```css
 :root {
@@ -185,7 +185,7 @@ Use warm-tinted RGBA (44, 42, 40) — never pure black shadows.
 }
 ```
 
-**Scroll-triggered reveal pattern:**
+**滚动触发显现模式：**
 ```css
 .animate-in {
   opacity: 0;
@@ -198,13 +198,13 @@ Use warm-tinted RGBA (44, 42, 40) — never pure black shadows.
   transform: translateY(0);
 }
 
-/* Stagger children */
+/* 子元素交错出现 */
 .stagger-children > .animate-in {
   transition-delay: calc(var(--stagger-index, 0) * var(--stagger-delay));
 }
 ```
 
-**JS setup for stagger:**
+**JS 交错设置：**
 ```javascript
 document.querySelectorAll('.stagger-children').forEach(parent => {
   Array.from(parent.children).forEach((child, i) => {
@@ -213,13 +213,13 @@ document.querySelectorAll('.stagger-children').forEach(parent => {
 });
 ```
 
-**Intersection Observer (trigger reveals):**
+**Intersection Observer（触发显现）：**
 ```javascript
 const observer = new IntersectionObserver((entries) => {
   entries.forEach(entry => {
     if (entry.isIntersecting) {
       entry.target.classList.add('visible');
-      observer.unobserve(entry.target); // animate only once
+      observer.unobserve(entry.target); // 只播放一次动画
     }
   });
 }, { rootMargin: '0px 0px -10% 0px', threshold: 0.1 });
@@ -229,24 +229,24 @@ document.querySelectorAll('.animate-in').forEach(el => observer.observe(el));
 
 ---
 
-## Navigation & Progress
+## 导航与进度
 
-**HTML structure:**
+**HTML 结构：**
 ```html
 <nav class="nav">
   <div class="progress-bar" role="progressbar" aria-valuenow="0"></div>
   <div class="nav-inner">
-    <span class="nav-title">Course Title</span>
+    <span class="nav-title">课程标题</span>
     <div class="nav-dots">
-      <button class="nav-dot" data-target="module-1" data-tooltip="Module 1 Name"
-              role="tab" aria-label="Module 1"></button>
-      <!-- one per module -->
+      <button class="nav-dot" data-target="module-1" data-tooltip="模块 1 名称"
+              role="tab" aria-label="模块 1"></button>
+      <!-- 每个模块一个 -->
     </div>
   </div>
 </nav>
 ```
 
-**Progress bar (CSS-only where possible, JS fallback):**
+**进度条（尽量 CSS 实现，必要时 JS 兜底）：**
 ```javascript
 function updateProgressBar() {
   const scrollTop = window.scrollY;
@@ -259,12 +259,12 @@ window.addEventListener('scroll', () => {
 }, { passive: true });
 ```
 
-**Nav dot states:**
-- Default: `border: 2px solid var(--color-text-muted)`, empty center
-- Current: `border-color: var(--color-accent)`, filled center, subtle glow shadow
-- Visited: `background: var(--color-accent)`, filled solid
+**导航点状态：**
+- 默认：`border: 2px solid var(--color-text-muted)`，中心为空
+- 当前：`border-color: var(--color-accent)`，中心填充，并有轻微发光阴影
+- 已访问：`background: var(--color-accent)`，实心填充
 
-**Keyboard navigation:**
+**键盘导航：**
 ```javascript
 document.addEventListener('keydown', (e) => {
   if (['INPUT', 'TEXTAREA'].includes(e.target.tagName)) return;
@@ -275,27 +275,27 @@ document.addEventListener('keydown', (e) => {
 
 ---
 
-## Module Structure
+## 模块结构
 
-**HTML template for each module:**
+**每个模块的 HTML 模板：**
 ```html
 <section class="module" id="module-N" style="background: var(--color-bg or --color-bg-warm)">
   <div class="module-content">
     <header class="module-header animate-in">
       <span class="module-number">0N</span>
-      <h1 class="module-title">Module Title</h1>
-      <p class="module-subtitle">One-line description of what this module teaches</p>
+      <h1 class="module-title">模块标题</h1>
+      <p class="module-subtitle">一句话说明这个模块会教什么</p>
     </header>
 
     <div class="module-body">
       <section class="screen animate-in">
-        <h2 class="screen-heading">Screen Title</h2>
-        <p>Content...</p>
-        <!-- Interactive elements, code translations, etc. -->
+        <h2 class="screen-heading">屏幕标题</h2>
+        <p>内容……</p>
+        <!-- 交互元素、代码翻译等 -->
       </section>
 
       <section class="screen animate-in">
-        <!-- Next screen -->
+        <!-- 下一屏 -->
       </section>
     </div>
   </div>
@@ -304,21 +304,21 @@ document.addEventListener('keydown', (e) => {
 
 ---
 
-## Responsive Breakpoints
+## 响应式断点
 
 ```css
-/* Tablet */
+/* 平板 */
 @media (max-width: 768px) {
   :root {
     --text-4xl: 1.875rem;
     --text-5xl: 2.25rem;
     --text-6xl: 3rem;
   }
-  .translation-block { grid-template-columns: 1fr; } /* stack code/english */
+  .translation-block { grid-template-columns: 1fr; } /* 代码/解释上下堆叠 */
   .pattern-cards { grid-template-columns: 1fr 1fr; }
 }
 
-/* Mobile */
+/* 手机 */
 @media (max-width: 480px) {
   :root {
     --text-4xl: 1.5rem;
@@ -334,10 +334,10 @@ document.addEventListener('keydown', (e) => {
 
 ---
 
-## Scrollbar & Background
+## 滚动条与背景
 
 ```css
-/* Custom scrollbar */
+/* 自定义滚动条 */
 ::-webkit-scrollbar { width: 6px; }
 ::-webkit-scrollbar-track { background: transparent; }
 ::-webkit-scrollbar-thumb {
@@ -345,7 +345,7 @@ document.addEventListener('keydown', (e) => {
   border-radius: var(--radius-full);
 }
 
-/* Subtle atmospheric background */
+/* 轻微氛围背景 */
 body {
   background: var(--color-bg);
   background-image: radial-gradient(
@@ -355,7 +355,7 @@ body {
   );
 }
 
-/* Page scroll setup */
+/* 页面滚动设置 */
 html {
   scroll-snap-type: y proximity;
   scroll-behavior: smooth;
@@ -364,40 +364,38 @@ html {
 
 ---
 
-## Code Block Globals
+## 代码块全局规则
 
-All code blocks in the course — whether inside translation blocks, standalone snippets, or quiz challenges — must wrap text and never show a horizontal scrollbar. This is a teaching tool, not an IDE.
+课程中的所有代码块——无论是翻译块中的代码、独立片段还是测验挑战——都必须自动换行，绝不能出现横向滚动条。这是教学工具，不是 IDE。
 
 ```css
 pre, code {
-  white-space: pre-wrap;       /* wrap long lines */
-  word-break: break-word;      /* break mid-word if absolutely needed */
-  overflow-x: hidden;          /* no horizontal scrollbar — ever */
+  white-space: pre-wrap;       /* 长行自动换行 */
+  word-break: break-word;      /* 必要时允许单词中间断开 */
+  overflow-x: hidden;          /* 绝不出现横向滚动条 */
 }
-/* Hide scrollbars on code containers */
+/* 隐藏代码容器滚动条 */
 .translation-code::-webkit-scrollbar,
 pre::-webkit-scrollbar {
   display: none;
 }
 ```
 
-Code snippets must be **exact copies** from the real codebase — never modified, trimmed, or simplified. Instead, choose naturally short (5-10 line) sections from the code that illustrate the concept well. If a longer block is needed, show it all — the wrapping CSS will handle readability.
+代码片段必须是**从真实代码库中原样复制**的——绝不能修改、裁剪或简化。正确做法是挑选那些天然短小（5-10 行）且能清楚说明概念的片段。如果确实需要展示更长内容，那就完整展示，换行 CSS 会负责可读性。
 
 ---
 
-## Syntax Highlighting (Catppuccin-inspired)
+## 语法高亮（受 Catppuccin 启发）
 
-For code blocks on the dark `--color-bg-code` background:
+适用于深色 `--color-bg-code` 背景上的代码块：
 
 ```css
-.code-keyword  { color: #CBA6F7; }  /* purple — if, else, return, function */
-.code-string   { color: #A6E3A1; }  /* green — "strings" */
-.code-function { color: #89B4FA; }  /* blue — function names */
-.code-comment  { color: #6C7086; }  /* muted gray — // comments */
-.code-number   { color: #FAB387; }  /* peach — numbers */
-.code-property { color: #F9E2AF; }  /* yellow — object keys */
-.code-operator { color: #94E2D5; }  /* teal — =, =>, +, etc. */
-.code-tag      { color: #F38BA8; }  /* pink — HTML tags */
-.code-attr     { color: #F9E2AF; }  /* yellow — HTML attributes */
-.code-value    { color: #A6E3A1; }  /* green — attribute values */
+.code-keyword  { color: #CBA6F7; }  /* 紫色 — if、else、return、function */
+.code-string   { color: #A6E3A1; }  /* 绿色 — "字符串" */
+.code-function { color: #89B4FA; }  /* 蓝色 — 函数名 */
+.code-comment  { color: #6C7086; }  /* 柔和灰 — // 注释 */
+.code-number   { color: #FAB387; }  /* 桃色 — 数字 */
+.code-property { color: #F9E2AF; }  /* 黄色 — 对象键 */
+.code-operator { color: #94E2D5; }  /* 青色 — =、=>、+ 等 */
+.code-tag      { color: #F38BA8; }  /* 粉色 — HTML 标签 */
 ```

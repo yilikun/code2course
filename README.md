@@ -1,92 +1,92 @@
 # Codebase to Course
 
-A Claude Code skill that turns any codebase into a beautiful, interactive single-page HTML course.
+一个 Claude Code 技能，可将任意代码库转换成精美、交互式的单页 HTML 课程。
 
-Point it at a repo. Get back a stunning, self-contained course that teaches how the code works — with scroll-based navigation, animated visualizations, embedded quizzes, and code-with-plain-English side-by-side translations.
+把一个仓库交给它，就能得到一个令人惊艳的、自包含的课程页面，用滚动式导航、动态可视化、嵌入式测验，以及“代码与白话解释”并排对照的方式，讲清楚这套代码是如何工作的。
 
-## Who is this for?
+## 适合谁使用？
 
-**"Vibe coders"** — people who build software by instructing AI coding tools in natural language, without a traditional CS education.
+**“Vibe coder（氛围编程者）”**——指那些通过自然语言指挥 AI 编程工具来构建软件、但没有传统计算机科班背景的人。
 
-You've built something (or found something cool on GitHub). It works. But you don't really understand *how* it works under the hood. This skill generates a course that teaches you — not by lecturing, but by tracing what happens when you actually use the app.
+你已经做出了某个东西（或者在 GitHub 上发现了一个很酷的项目）。它能运行。但你并不真正明白它在底层**是怎么运作的**。这个技能会为你生成一门课程——不是用说教的方式，而是沿着你真正使用这个应用时发生的过程，一步步带你理解。
 
-**Your goals are practical, not academic:**
-- Steer AI coding tools better (make smarter architectural decisions)
-- Detect when AI is wrong (spot hallucinations, catch bad patterns)
-- Debug when AI gets stuck (break out of bug loops)
-- Talk to engineers without feeling lost
+**你的目标是实用的，不是学术的：**
+- 更好地驾驭 AI 编程工具（做出更聪明的架构决策）
+- 识别 AI 什么时候出错（发现幻觉、识别糟糕模式）
+- 在 AI 卡住时自己调试（跳出 bug 死循环）
+- 和工程师沟通时不再一头雾水
 
-You're not trying to become a software engineer. You want coding as a superpower.
+你并不是想成为软件工程师。你想把编程变成自己的超能力。
 
-## What the course looks like
+## 课程长什么样？
 
-The output is a **single HTML file** — no dependencies, no setup, works offline. It includes:
+输出结果是**一个 HTML 文件**——无依赖、无需配置、可离线运行。它包含：
 
-- **Scroll-based modules** with progress tracking and keyboard navigation
-- **Code ↔ Plain English translations** — real code on the left, what it means on the right
-<img width="720" alt="Code translation block" src="https://github.com/user-attachments/assets/fb9e7fac-05c1-4f98-b80c-46543ef81afc" />
+- **基于滚动的课程模块**，带进度跟踪和键盘导航
+- **代码 ↔ 白话解释对照块**——左边是真实代码，右边是它的含义
+<img width="720" alt="代码翻译块" src="https://github.com/user-attachments/assets/fb9e7fac-05c1-4f98-b80c-46543ef81afc" />
 
-- **Animated visualizations** — data flow animations, group chat between components, architecture diagrams
-<img width="720" alt="Animated data flow" src="https://github.com/user-attachments/assets/20fb403e-7dfd-4a47-989b-bbae86ca8041" />
+- **动态可视化**——数据流动画、组件间的群聊演示、架构图
+<img width="720" alt="动态数据流" src="https://github.com/user-attachments/assets/20fb403e-7dfd-4a47-989b-bbae86ca8041" />
 
-- **Interactive quizzes** that test *application* not memorization ("You want to add favorites — which files change?")
-<img width="720" alt="Interactive quiz" src="https://github.com/user-attachments/assets/57706496-9fa8-457a-8450-3da22789951c" />
+- **交互式测验**，测试的是*应用能力*而不是死记硬背（例如：“你想加一个收藏功能——需要改哪些文件？”）
+<img width="720" alt="交互式测验" src="https://github.com/user-attachments/assets/57706496-9fa8-457a-8450-3da22789951c" />
 
-- **Glossary tooltips** — hover any technical term for a plain-English definition
-<img width="720" alt="Glossary tooltip" src="https://github.com/user-attachments/assets/ac2f160a-d73f-4779-97b2-a06fdb5f3227" />
+- **术语表提示**——把鼠标悬停在任何技术术语上，都能看到白话定义
+<img width="720" alt="术语提示" src="https://github.com/user-attachments/assets/ac2f160a-d73f-4779-97b2-a06fdb5f3227" />
 
-  
-- **Warm, distinctive design** — not the typical purple-gradient AI look
 
-## How to use
+- **温暖且有辨识度的设计**——不是那种常见的紫色渐变 AI 风格
 
-### As a Claude Code skill
+## 如何使用
 
-1. Copy the `codebase-to-course` folder into `~/.claude/skills/`
-2. Open any project in Claude Code
-3. Say: *"Turn this codebase into an interactive course"*
+### 作为 Claude Code 技能使用
 
-### Trigger phrases
+1. 将 `codebase-to-course` 文件夹复制到 `~/.claude/skills/`
+2. 在 Claude Code 中打开任意项目
+3. 输入：*“把这个代码库做成交互式课程”*
 
-- "Turn this into a course"
-- "Explain this codebase interactively"
-- "Make a course from this project"
-- "Teach me how this code works"
-- "Interactive tutorial from this code"
+### 触发短语
 
-## Design philosophy
+- “把这个做成课程”
+- “用交互方式讲解这个代码库”
+- “基于这个项目做一门课程”
+- “教我这套代码是怎么工作的”
+- “基于这份代码做一个交互式教程”
 
-### Build first, understand later
+## 设计理念
 
-This inverts traditional CS education. The old way: memorize concepts for years → eventually build something → finally see the point (most people quit before step 3). This way: **build something → experience it working → now understand how it works.**
+### 先构建，再理解
 
-### Show, don't tell
+这套方法颠倒了传统的计算机教育路径。传统方式是：背几年概念 → 最终做出点东西 → 最后才明白这些概念为什么重要（大多数人会在第三步之前放弃）。而这里的方式是：**先做出东西 → 先体验它能工作 → 再理解它为什么能这样工作。**
 
-Every screen is at least 50% visual. Max 2-3 sentences per text block. If something can be a diagram, animation, or interactive element — it shouldn't be a paragraph.
+### 少讲，多展示
 
-### Quizzes test doing, not knowing
+每一屏至少有 50% 是视觉内容。每个文字块最多 2-3 句话。如果一件事可以用图、动画或交互元素表达，那它就不应该只是一段文字。
 
-No "What does API stand for?" Instead: "A user reports stale data after switching pages. Where would you look first?" Quizzes test whether you can *use* what you learned to solve a new problem.
+### 测验考的是会不会用，不是记不记得
 
-### No recycled metaphors
+不问“API 是什么的缩写？”而是问：“用户反馈切换页面后数据是旧的。你会先去哪里看？”测验要验证的是：你能不能把学到的东西*用*在新问题上。
 
-Each concept gets a metaphor that fits *that specific idea*. A database is a library with a card catalog. Auth is a bouncer checking IDs. API rate limiting is a nightclub with a capacity limit. Never the same metaphor twice.
+### 不重复使用同一种比喻
 
-### Original code only
+每个概念都应该配一个最适合它本身的比喻。数据库像带卡片目录的图书馆，认证像门口查证件的保安，API 限流像有容量限制的夜店。不要两次使用同一个比喻。
 
-Code snippets are exact copies from the real codebase — never modified or simplified. The learner should be able to open the actual file and see the same code they learned from.
+### 只使用原始代码
 
-## Skill structure
+课程里的代码片段必须是从真实代码库中原样复制出来的——绝不修改，也不简化。学习者应该能打开真实文件，看到和课程里一模一样的代码。
+
+## 技能结构
 
 ```
 codebase-to-course/
-├── SKILL.md                          # Main skill instructions
+├── SKILL.md                          # 主技能说明
 └── references/
-    ├── design-system.md              # CSS tokens, typography, colors, layout
-    └── interactive-elements.md       # Quiz, animation, and visualization patterns
+    ├── design-system.md              # CSS 设计令牌、排版、颜色、布局
+    └── interactive-elements.md       # 测验、动画和可视化模式
 ```
 
 
 ---
 
-Built by [Zara](https://x.com/zarazhangrui) with Claude Code.
+由 [Zara](https://x.com/zarazhangrui) 与 Claude Code 共同打造。

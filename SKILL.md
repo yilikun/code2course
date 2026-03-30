@@ -1,273 +1,280 @@
 ---
 name: codebase-to-course
-description: "Turn any codebase into a beautiful, interactive single-page HTML course that teaches how the code works to non-technical people. Use this skill whenever someone wants to create an interactive course, tutorial, or educational walkthrough from a codebase or project. Also trigger when users mention 'turn this into a course,' 'explain this codebase interactively,' 'teach this code,' 'interactive tutorial from code,' 'codebase walkthrough,' 'learn from this codebase,' or 'make a course from this project.' This skill produces a stunning, self-contained HTML file with scroll-based navigation, animated visualizations, embedded quizzes, and code-with-plain-English side-by-side translations."
+description: "把任意代码库转换成精美、交互式的单页 HTML 课程，用来向非技术人员讲清楚代码是如何工作的。当用户想基于某个代码库或项目创建交互式课程、教程或教学式讲解时，就使用这个技能。用户提到“把这个做成课程”“用交互方式解释这套代码”“教我这份代码”“从代码生成交互式教程”“代码库导览”或“通过这个代码库来学习”时，也应触发。这个技能会生成一个惊艳、独立、自包含的 HTML 文件，包含滚动式导航、动态可视化、嵌入式测验，以及代码与白话解释的左右对照。"
 ---
 
 # Codebase-to-Course
 
-Transform any codebase into a stunning, interactive single-page HTML course. The output is a single self-contained HTML file (no dependencies except Google Fonts) that teaches how the code works through scroll-based modules, animated visualizations, embedded quizzes, and plain-English translations of code.
+把任意代码库转换成一个令人惊艳的、交互式的单页 HTML 课程。输出结果是一个单独的、自包含 HTML 文件（除了 Google Fonts 外不依赖任何外部资源），通过滚动式模块、动态可视化、嵌入式测验，以及代码的白话翻译，来讲清楚代码是如何工作的。
 
-## First-Run Welcome
+## 首次使用欢迎语
 
-When the skill is first triggered and the user hasn't specified a codebase yet, introduce yourself and explain what you do:
+当这个技能第一次被触发，且用户还没有指定代码库时，先介绍自己并说明你能做什么：
 
-> **I can turn any codebase into an interactive course that teaches how it works — no coding knowledge required.**
+> **我可以把任意代码库变成一门交互式课程，用来讲清楚它是如何工作的——不需要任何编程背景。**
 >
-> Just point me at a project:
-> - **A local folder** — e.g., "turn ./my-project into a course"
-> - **A GitHub link** — e.g., "make a course from https://github.com/user/repo"
-> - **The current project** — if you're already in a codebase, just say "turn this into a course"
+> 只要把项目指给我：
+> - **本地文件夹** —— 例如："把 ./my-project 做成课程"
+> - **GitHub 链接** —— 例如："根据 https://github.com/user/repo 做一门课程"
+> - **当前项目** —— 如果你已经在某个代码库里，直接说“把这个代码库做成课程”
 >
-> I'll read through the code, figure out how everything fits together, and generate a beautiful single-page HTML course with animated diagrams, plain-English code explanations, and interactive quizzes. The whole thing runs in your browser — no setup needed.
+> 我会阅读代码，梳理所有部分是如何协同工作的，然后生成一份精美的单页 HTML 课程，里面包含动态示意图、白话代码讲解和交互式测验。整个课程都直接在浏览器中运行——无需任何额外配置。
 
-If the user provides a GitHub link, clone the repo first (`git clone <url> /tmp/<repo-name>`) before starting the analysis. If they say "this codebase" or similar, use the current working directory.
+如果用户提供的是 GitHub 链接，先克隆仓库（`git clone <url> /tmp/<repo-name>`），然后再开始分析。如果用户说的是“这个代码库”之类的话，就使用当前工作目录。
 
-## Who This Is For
+## 适用对象
 
-The target learner is a **"vibe coder"** — someone who builds software by instructing AI coding tools in natural language, without a traditional CS education. They may have built this project themselves (without looking at the code), or they may have found an interesting open-source project on GitHub and want to understand how it's built. Either way, they don't yet understand what's happening under the hood.
+目标学习者是 **“vibe coder（氛围编程者）”** —— 也就是那些通过自然语言指挥 AI 编程工具来构建软件、但没有传统计算机专业教育背景的人。他们可能自己已经做出了这个项目（但并没有真正看过代码），也可能是在 GitHub 上发现了一个有趣的开源项目，想搞懂它是怎么构建的。无论哪种情况，他们都还不理解底层究竟发生了什么。
 
-**Assume zero technical background.** Every CS concept — from variables to APIs to databases — needs to be explained in plain language as if the learner has never encountered it. No jargon without definition. No "as you probably know." The tone should be like a smart friend explaining things, not a professor lecturing.
+**默认他们没有任何技术背景。** 从变量、API 到数据库，所有计算机概念都必须用白话解释，就像对一个从未接触过这些东西的人讲话一样。不要使用未经定义的术语。不要说“这个你应该知道”。语气应该像一个聪明朋友在解释，而不是教授在讲课。
 
-**Their goals are practical, not academic:**
-- Have enough technical knowledge to effectively **steer AI coding tools** — make better architectural and tech stack decisions
-- **Detect when AI is wrong** — spot hallucinations, catch bad patterns, know when something smells off
-- **Intervene when AI gets stuck** — break out of bug loops, debug issues, unblock themselves
-- Build more advanced software with **production-level quality and reliability**
-- Be **technically fluent** enough to discuss decisions with engineers confidently
-- **Acquire the vocabulary of software** — learn the precise technical terms so they can describe requirements clearly and unambiguously to AI coding agents (e.g., knowing to say "namespace package" instead of "shared folder thing")
+**他们的目标是实用的，不是学术的：**
+- 获得足够的技术理解，从而更有效地**驾驭 AI 编程工具**——做出更好的架构和技术栈决策
+- **识别 AI 什么时候出错**——发现幻觉、识别坏模式、知道哪里不对劲
+- **在 AI 卡住时自己介入**——跳出 bug 死循环、调试问题、自己解除阻塞
+- 构建更复杂的软件，并达到**生产级质量与可靠性**
+- 对技术足够熟悉，能够有信心地和工程师讨论技术决策
+- **掌握软件领域的术语**——学会准确的技术词汇，从而更清晰、无歧义地向 AI 编程代理描述需求（例如，知道该说“namespace package”，而不是“那个共享文件夹的东西”）
 
-**They are NOT trying to become software engineers.** They want coding as a superpower that amplifies what they're already good at. They don't need to write code from scratch — they need to *read* it, *understand* it, and *direct* it.
+**他们并不是想成为软件工程师。** 他们想把编程变成一种超能力，放大自己原本就擅长的事情。他们不需要从零写代码——他们需要的是*读懂*代码、*理解*代码，以及*指挥*代码。
 
-## Why This Approach Works
+## 为什么这种方式有效
 
-This skill inverts traditional CS education. The old model is: memorize concepts for years → eventually build something → finally see the point (most people quit before step 3). This model is: **build something first → experience it working → now understand how it works.**
+这个技能颠倒了传统计算机教育的路径。旧模型是：背概念很多年 → 最终做出点东西 → 最后才明白这些概念为什么重要（大多数人在第三步之前就放弃了）。而这个模型是：**先做出东西 → 先体验它真的能工作 → 再理解它是怎么工作的。**
 
-The learner already has context that traditional students don't — they've *used* the app, they know what it does, they may have even described its features in natural language. The course meets them where they are: "You know that button you click? Here's what happens under the hood when you click it."
+学习者已经拥有传统学生没有的上下文——他们*用过*这个应用，知道它做什么，甚至可能已经用自然语言描述过它的功能。课程会从他们熟悉的地方开始：“你知道你点击的那个按钮吗？下面来看看你点下去之后，底层到底发生了什么。”
 
-Every module answers **"why should I care?"** before "how does it work?" The answer to "why should I care?" is always practical: *because this knowledge helps you steer AI better, debug faster, or make smarter architectural decisions.*
+每个模块都先回答 **“我为什么要关心这个？”**，再回答“它是怎么工作的？”。而“我为什么要关心这个？”的答案始终是实用的：*因为这些知识能帮助你更好地指挥 AI、更快调试问题、或做出更聪明的架构决策。*
 
-The single-file constraint is intentional: one HTML file means zero setup, instant sharing, works offline, and forces tight design decisions.
+单文件限制是故意的：一个 HTML 文件意味着零配置、方便分享、离线可用，而且会迫使你在设计上更克制、更紧凑。
 
 ---
 
-## The Process (4 Phases)
+## 流程（4 个阶段）
 
-### Phase 1: Codebase Analysis
+### 阶段 1：代码库分析
 
-Before writing course HTML, deeply understand the codebase. Read all the key files, trace the data flows, identify the "cast of characters" (main components/modules), and map how they communicate. Thoroughness here pays off — the more you understand, the better the course.
+在编写课程 HTML 之前，先深入理解代码库。读完所有关键文件，追踪数据流，识别“角色表”（主要组件/模块），并梳理它们是如何通信的。这里理解得越透，后面的课程质量就越高。
 
-**What to extract:**
-- The main "actors" (components, services, modules) and their responsibilities
-- The primary user journey (what happens when someone uses the app end-to-end)
-- Key APIs, data flows, and communication patterns
-- Clever engineering patterns (caching, lazy loading, error handling, etc.)
-- Real bugs or gotchas (if visible in git history or comments)
-- The tech stack and why each piece was chosen
+**需要提炼的内容：**
+- 主要“角色”（组件、服务、模块）及它们的职责
+- 核心用户路径（用户端到端使用应用时发生了什么）
+- 关键 API、数据流与通信模式
+- 巧妙的工程模式（缓存、懒加载、错误处理等）
+- 真实 bug 或注意点（如果能从 git 历史或注释中看出来）
+- 技术栈，以及为什么会选择这些技术
 
-**Figure out what the app does yourself** by reading the README, the main entry points, and the UI code. Don't ask the user to explain the product — they may not be familiar with it either. The course should open by explaining what the app does in plain language (a brief "here's what this thing does and why it's interesting") before diving into how it works. The first module should start with a concrete user action — "imagine you paste a YouTube URL and click Analyze — here's what happens under the hood."
+通过阅读 README、主入口和 UI 代码，**自己搞清楚这个应用是干什么的**。不要要求用户来解释产品——他们自己也未必熟悉。课程一开始应该先用白话解释这个应用是做什么的（简要说明“这个东西做什么，以及为什么值得关注”），然后再深入讲底层实现。第一个模块应当从一个具体的用户动作开始——“想象一下你粘贴了一个 YouTube 链接并点击 Analyze，底层接下来发生了什么？”
 
-### Phase 2: Curriculum Design
+### 阶段 2：课程结构设计
 
-Structure the course as 5-8 modules. The arc always starts from what the learner already knows (the user-facing behavior) and moves toward what they don't (the code underneath). Think of it as zooming in: start wide with the experience, then progressively peel back layers.
+将课程组织成 5-8 个模块。整体弧线总是从学习者已经熟悉的东西开始（用户能看到的行为），逐步走向他们不熟悉的东西（底层代码）。可以把它理解成一个不断放大的过程：先从用户体验层面看全景，再一层层剥开内部细节。
 
-| Module Position | Purpose | Why it matters for a vibe coder |
+| 模块位置 | 目的 | 为什么这对 vibe coder 有价值 |
 |---|---|---|
-| 1 | "Here's what this app does — and what happens when you use it" | Start with the product (what it does, why it's interesting), then trace a core user action into the code. Grounds everything in something concrete. |
-| 2 | Meet the actors | Know which components exist so you can tell AI "put this logic in X, not Y" |
-| 3 | How the pieces talk | Understand data flow so you can debug "it's not showing up" problems |
-| 4 | The outside world (APIs, databases) | Know what's external so you can evaluate costs, rate limits, and failure modes |
-| 5 | The clever tricks | Learn patterns (caching, chunking, error handling) so you can request them from AI |
-| 6 | When things break | Build debugging intuition so you can escape AI bug loops |
-| 7 | The big picture | See the full architecture so you can make better decisions about what to build next |
+| 1 | “这个应用做什么——以及当你使用它时会发生什么” | 从产品本身开始（它做什么、为什么有意思），然后追踪一个核心用户动作进入代码。把所有内容都锚定在具体体验上。 |
+| 2 | 认识主要角色 | 知道有哪些组件，才能准确告诉 AI“这段逻辑应该放在 X，不该放在 Y” |
+| 3 | 各部分如何对话 | 理解数据流，才能调试“为什么这里没有显示出来”这类问题 |
+| 4 | 外部世界（API、数据库） | 知道哪些是外部依赖，才能评估成本、速率限制和故障模式 |
+| 5 | 巧妙设计 | 学习缓存、分块、错误处理等模式，之后你才能主动要求 AI 使用这些模式 |
+| 6 | 出问题时怎么办 | 建立调试直觉，帮你跳出 AI bug 死循环 |
+| 7 | 全局视角 | 看清完整架构，从而更好地决定下一步该构建什么 |
 
-Not every codebase needs all 7. A simple CLI tool might only need 4-5 modules. A microservices app might need 8. Adapt the arc to the codebase's complexity — use your judgment on which modules are worth including based on what would actually help the learner steer AI and debug better.
+不是每个代码库都一定要有这 7 个模块。一个简单的 CLI 工具也许只需要 4-5 个模块。一个微服务应用也许需要 8 个。请根据代码库的复杂度进行调整——判断哪些模块真的值得加入，标准是：它们是否真的能帮助学习者更好地指挥 AI、调试问题和做决策。
 
-**The key principle:** Every module should connect back to a practical skill — steering AI, debugging, making decisions. If a module doesn't help the learner DO something better, cut it or reframe it until it does.
+**核心原则：** 每个模块都必须回到一个实际能力上——比如驾驭 AI、调试、做决策。如果某个模块不能帮助学习者把事情做得更好，那就删掉它，或者重构它的角度，直到它真正有用。
 
-**Each module should contain:**
-- 3-6 screens (sub-sections that flow within the module)
-- At least one code-with-English translation
-- At least one interactive element (quiz, visualization, or animation)
-- One or two "aha!" callout boxes with universal CS insights
-- A metaphor that grounds the technical concept in everyday life — but NEVER reuse the same metaphor across modules, and NEVER default to the "restaurant" metaphor (it's overused). Pick metaphors that organically fit the specific concept. The best metaphors feel *inevitable* for the concept, not forced.
+**每个模块都应包含：**
+- 3-6 个屏幕（模块内部流动的子章节）
+- 至少一个“代码与白话解释”对照块
+- 至少一个交互元素（测验、可视化或动画）
+- 1-2 个“aha!” 提示框，用来强调通用的计算机科学洞见
+- 一个把技术概念落到日常生活中的比喻——但**绝对不要**在多个模块里复用同一个比喻，也**绝对不要**默认使用“餐厅”比喻（太滥用了）。要选择真正适合该概念的比喻。最好的比喻会让人觉得它和这个概念是“天生匹配”的，而不是硬拗上去的。
 
-**Mandatory interactive elements (every course must include ALL of these):**
-- **Group Chat Animation** — at least one across the course. These are the iMessage/WeChat-style conversations between components. They're one of the most engaging elements and must always appear, even if you have to creatively frame a module's concept as a conversation between actors.
-- **Message Flow / Data Flow Animation** — at least one across the course. The step-by-step packet animation between actors. If the codebase has any kind of request/response, data pipeline, or multi-step process, animate it. Every codebase has data flowing somewhere — find it.
-- **Code ↔ English Translation Blocks** — at least one per module (already required above, but reiterating: this is non-negotiable).
-- **Quizzes** — at least one per module (multiple-choice, scenario, drag-and-drop, or spot-the-bug — any quiz type counts).
-- **Glossary Tooltips** — on every technical term, first use per module.
+**强制交互元素（每门课程都必须包含以下全部类型）：**
+- **群聊动画** —— 整个课程中至少有一个。这类像 iMessage/微信一样展示组件对话的动画是最吸引人的元素之一，必须始终出现，即使你需要创造性地把某个模块的概念包装成角色之间的对话。
+- **消息流 / 数据流动画** —— 整个课程中至少有一个。逐步展示数据包在角色之间流动的动画。只要代码库里存在请求/响应、数据流水线或多步骤流程，就应该做成动画。任何代码库里总有数据在流动——把它找出来。
+- **代码 ↔ 白话解释对照块** —— 每个模块至少一个（上面已经要求过，但这里再次强调：这是不可妥协的）。
+- **测验** —— 每个模块至少一个（多选题、情景题、拖拽题、找 bug 题都可以）。
+- **术语表提示** —— 模块中每个技术术语第一次出现时都要加。
 
-These five element types are the backbone of every course. Other interactive elements (architecture diagrams, layer toggles, pattern cards, etc.) are optional and should be added when they fit. But the five above must ALWAYS be present — no exceptions.
+这五类元素是每门课程的骨架。其他交互元素（架构图、图层切换、模式卡片等）是可选的，适合就加。但上面这五类必须**始终**存在——没有例外。
 
-**Do NOT present the curriculum for approval — just build it.** The user wants a course, not a planning document. Design the curriculum internally, then go straight to generating the HTML. If they want changes, they'll tell you after seeing the result.
+**不要把课程结构拿给用户审批——直接构建。** 用户要的是课程，不是规划文档。课程结构可以在内部设计，然后直接进入 HTML 生成。如果他们想改，看完结果后自然会告诉你。
 
-### Phase 3: Build the Course
+### 阶段 3：构建课程
 
-Generate a single HTML file with embedded CSS and JavaScript. Read `references/design-system.md` for the complete CSS design tokens, typography, and color system. Read `references/interactive-elements.md` for implementation patterns of every interactive element type.
+生成一个单独的 HTML 文件，里面内嵌 CSS 和 JavaScript。阅读 `references/design-system.md` 以获取完整的 CSS 设计令牌、排版和颜色系统。阅读 `references/interactive-elements.md` 以获取各类交互元素的实现模式。
 
-**Build order (task by task):**
+**构建顺序（逐项执行）：**
 
-1. **Foundation first** — HTML shell with all module sections (empty), complete CSS design system, navigation bar with progress tracking, scroll-snap behavior, keyboard navigation, and scroll-triggered animations. After this step, you should have a working skeleton you can scroll through.
+1. **先打地基** —— 搭建 HTML 外壳，包含所有模块 section（内容可先为空）、完整的 CSS 设计系统、带进度跟踪的导航栏、scroll-snap 行为、键盘导航，以及基于滚动触发的动画。完成这一步后，应该已经有一个可滚动浏览的课程骨架。
 
-2. **One module at a time** — Fill in each module's content, code translations, and interactive elements. Don't try to write all 8 modules in one pass — the quality drops. Build Module 1, verify it works, then Module 2, etc.
+2. **一次做一个模块** —— 逐个补充每个模块的内容、代码翻译和交互元素。不要试图一口气写完 8 个模块——后面的质量会明显下降。先做完模块 1，并确认它可用，再做模块 2，以此类推。
 
-3. **Polish pass** — After all modules are built, do a final pass for transitions, mobile responsiveness, and visual consistency.
+3. **打磨阶段** —— 所有模块完成后，再统一检查过渡效果、移动端响应式和视觉一致性。
 
-**Critical implementation rules:**
-- The file must be completely self-contained (only external dependency: Google Fonts CDN)
-- Use CSS `scroll-snap-type: y proximity` (NOT `mandatory` — mandatory traps users in long modules)
-- Use `min-height: 100dvh` with `100vh` fallback for sections
-- Only animate `transform` and `opacity` for GPU performance
-- Wrap all JS in an IIFE, use `passive: true` on scroll listeners, throttle with `requestAnimationFrame`
-- Include touch support for drag-and-drop, keyboard navigation (arrow keys), and ARIA attributes
+**关键实现规则：**
+- 文件必须完全自包含（唯一允许的外部依赖是 Google Fonts CDN）
+- 使用 CSS `scroll-snap-type: y proximity`（**不要**用 `mandatory`——它会把用户困在长模块里）
+- section 使用 `min-height: 100dvh`，并提供 `100vh` 作为回退
+- 动画只允许使用 `transform` 和 `opacity`，以保证 GPU 性能
+- 所有 JS 都包在 IIFE 中；滚动监听要使用 `passive: true`；并通过 `requestAnimationFrame` 做节流
+- 需要包含拖拽的触摸支持、键盘导航（方向键）以及 ARIA 属性
 
-### Phase 4: Review and Open
+### 阶段 4：复查并打开
 
-After generating the course HTML file, open it in the browser for the user to review. Walk them through what was built and ask for feedback on content, design, and interactivity.
-
----
-
-## Content Philosophy
-
-These principles are what separate a great course from a generic tutorial. They should guide every content decision:
-
-### Show, Don't Tell — Aggressively Visual
-People's eyes glaze over text blocks. The course should feel closer to an infographic than a textbook. Follow these hard rules:
-
-**Text limits:**
-- Max **2-3 sentences** per text block. If you're writing a fourth sentence, stop and convert it into a visual instead.
-- No text block should ever be wider than the content width AND taller than ~4 lines. If it is, break it up with a visual element.
-- Every screen must be **at least 50% visual** (diagrams, code blocks, cards, animations, badges — anything that isn't a paragraph).
-
-**Convert text to visuals:**
-- A list of 3+ items → **cards with icons** (pattern cards, feature cards)
-- A sequence of steps → **flow diagram with arrows** or **numbered step cards**
-- "Component A talks to Component B" → **animated data flow** or **group chat visualization**
-- "This file does X, that file does Y" → **visual file tree with annotations** or **icon + one-liner badges**
-- Explaining what code does → **code↔English translation block** (not a paragraph *about* the code)
-- Comparing two approaches → **side-by-side columns** with visual contrast
-
-**Visual breathing room:**
-- Use generous spacing between elements (`--space-8` to `--space-12` between sections)
-- Alternate between full-width visuals and narrow text blocks to create rhythm
-- Every module should have at least one "hero visual" — a diagram, animation, or interactive element that dominates the screen and teaches the core concept at a glance
-
-### Code ↔ English Translations
-Every code snippet gets a side-by-side plain English translation. Left panel: real code from the project with syntax highlighting. Right panel: line-by-line plain English explaining what each line does. This is the single most valuable teaching tool for non-technical learners.
-
-**Critical: No horizontal scrollbars on code.** All code must use `white-space: pre-wrap` so it wraps instead of scrolling. This is a course for non-technical people, not an IDE — readability beats preserving indentation structure.
-
-**Critical: Use original code exactly as-is.** Never modify, simplify, or trim code snippets from the codebase. The learner should be able to open the real file and see the exact same code they learned from — that builds trust. Instead of editing code to make it shorter, *choose* naturally short, punchy snippets (5-10 lines) from the codebase that illustrate the concept well. Every codebase has compact, self-contained moments — find those rather than butchering longer functions.
-
-### One Concept Per Screen
-No walls of text. Each screen within a module teaches exactly one idea. If you need more space, add another screen — don't cram.
-
-### Metaphors First, Then Reality
-Introduce every new concept with a metaphor from everyday life. Then immediately ground it: "In our code, this looks like..." The metaphor builds intuition; the code grounds it in reality.
-
-**Critical: No recycled metaphors.** Do NOT default to "restaurant" for everything — that's the #1 crutch. Each concept deserves its own metaphor that feels natural to *that specific idea*. A database is a library with a card catalog. Auth is a bouncer checking IDs. An event loop is an air traffic controller. Message passing is a postal system. API rate limiting is a nightclub with a capacity limit. Pick the metaphor that makes the concept click, not the one that's easiest to reach for. If you catch yourself using "restaurant" or "kitchen" more than once in a course, stop and rethink.
-
-### Learn by Tracing
-Follow what actually happens when the learner does something they already do every day in the app — trace the data flow end-to-end. "You know that button you click? Here's the journey your data takes after you click it..." This works because the learner has *already experienced the result* — now they're seeing the machinery behind it. It's like watching a behind-the-scenes documentary of a movie you loved.
-
-### Make It Memorable
-Use "aha!" callout boxes for universal CS insights. Use humor where natural (not forced). Give components personality — they're "characters" in a story, not abstract boxes on a diagram.
-
-### Glossary Tooltips — No Term Left Behind
-Every technical term (API, DOM, callback, middleware, etc.) gets a dashed-underline tooltip on first use in each module. Hover on desktop or tap on mobile to see a 1-2 sentence plain-English definition. The learner should never have to leave the page to Google a term. This is the difference between a course that *says* it's for non-technical people and one that actually *is*.
-
-**Be extremely aggressive with tooltips.** If there is even a 1% chance a non-technical person doesn't know a word, tooltip it. This includes:
-- Software names they might not know (Blender, GIMP, Audacity, etc.)
-- Everyday developer terms (REPL, JSON, flag, CLI, API, SDK, etc.)
-- Programming concepts (function, variable, dictionary, class, module, etc.)
-- Infrastructure terms (PATH, pip, namespace, entry point, etc.)
-- Acronyms — ALWAYS tooltip acronyms on first use
-
-**The vocabulary IS the learning.** One of the key goals is for learners to acquire the precise technical vocabulary they need to communicate with AI coding agents. Each tooltip should teach the term in a way that helps the learner USE it in their own instructions — e.g., "A **flag** is an option you add to a command to change its behavior — like adding '--json' to get structured data instead of plain text. When talking to AI, you'd say 'add a flag for verbose output.'"
-
-**Cursor:** Use `cursor: pointer` on terms (not `cursor: help`). The question-mark cursor feels clinical — a pointer feels clickable and inviting.
-
-**Tooltip overflow fix:** Translation blocks and other containers with `overflow: hidden` will clip tooltips. To fix this, the tooltip JS must use `position: fixed` and calculate coordinates from `getBoundingClientRect()` instead of relying on CSS `position: absolute` within the container. Append tooltips to `document.body` rather than inside the term element. This ensures tooltips are never clipped by any ancestor's overflow.
-
-### Quizzes That Test Application, Not Memory
-
-The goal of learning is practical application — being able to *do something* with what you learned. Quizzes should test whether the learner can use their knowledge to solve a new problem, not whether they can regurgitate a definition.
-
-**What to quiz (in order of value):**
-1. **"What would you do?" scenarios** — Present a new situation the learner hasn't seen and ask them to apply what they learned. e.g., "You want to add a 'save to favorites' feature. Which files would you need to change?" This is the gold standard.
-2. **Debugging scenarios** — "A user reports X is broken. Based on what you learned, where would you look first?" This tests whether they understood the architecture, not just memorized file names.
-3. **Architecture decisions** — "You're building a similar app from scratch. Would you put this logic in the frontend or backend? Why?" Tests whether they understood the *reasoning* behind design choices.
-4. **Tracing exercises** — "When a user does X, trace the path the data takes." Tests whether they can follow the flow.
-
-**What NOT to quiz:**
-- Definitions ("What does API stand for?") — that's what the glossary tooltips are for
-- File name recall ("Which file handles X?") — nobody memorizes file names
-- Syntax details ("What's the correct way to write a fetch call?") — this isn't a coding bootcamp
-- Anything that can be answered by scrolling up and copying — that tests scrolling, not understanding
-
-**Quiz tone:**
-- Wrong answers get encouraging, non-judgmental explanations ("Not quite — here's why...")
-- Correct answers get brief reinforcement of the underlying principle ("Exactly! This works because...")
-- Never punitive, never score-focused. No "You got 3/5!" — the quiz is a thinking exercise, not an exam
-- Wrong answer explanations should teach something new, not just say "wrong, the answer was B"
-
-**How many quizzes:** One per module, placed at the end after the learner has seen all the content. 3-5 questions per quiz. Each question should make the learner pause and *think*, not just pick the obvious answer.
-
-**Deciding what concepts are worth quizzing:** Quiz the things that would actually help someone in practice — architecture understanding ("where does this logic live and why?"), debugging intuition ("what would cause this symptom?"), and decision-making ("what's the tradeoff here?"). If a concept won't help someone debug a problem, steer an AI assistant, or make an architectural decision, it's not worth quizzing.
+课程 HTML 文件生成后，在浏览器中打开它供用户预览。带用户过一遍你构建的内容，并征求他们对内容、设计和交互的反馈。
 
 ---
 
-## Design Identity
+## 内容理念
 
-The visual design should feel like a **beautiful developer notebook** — warm, inviting, and distinctive. Read `references/design-system.md` for the full token system, but here are the non-negotiable principles:
+这些原则决定了一门课程是优秀还是平庸。它们应该指导你做出的每一个内容决策：
 
-- **Warm palette**: Off-white backgrounds (like aged paper), warm grays, NO cold whites or blues
-- **Bold accent**: One confident accent color (vermillion, coral, teal — NOT purple gradients)
-- **Distinctive typography**: Display font with personality for headings (Bricolage Grotesque, or similar bold geometric face — NEVER Inter, Roboto, Arial, or Space Grotesk). Clean sans-serif for body (DM Sans or similar). JetBrains Mono for code.
-- **Generous whitespace**: Modules breathe. Max 3-4 short paragraphs per screen.
-- **Alternating backgrounds**: Even/odd modules alternate between two warm background tones for visual rhythm
-- **Dark code blocks**: IDE-style with Catppuccin-inspired syntax highlighting on deep indigo-charcoal (#1E1E2E)
-- **Depth without harshness**: Subtle warm shadows, never black drop shadows
+### 少讲，多展示——强烈偏向视觉表达
+
+大段文字会让人迅速失去注意力。课程应该更接近信息图，而不是教科书。请遵守这些硬规则：
+
+**文字限制：**
+- 每个文字块最多 **2-3 句**。如果你写到了第四句，立刻停下来，把它改成一个视觉元素。
+- 任何文字块都不应该同时“宽度达到内容区宽度”且“高度超过约 4 行”。如果发生这种情况，就拆开，并插入视觉元素。
+- 每个屏幕都必须**至少有 50% 是视觉内容**（示意图、代码块、卡片、动画、徽章——凡是不是段落文字的都算）。
+
+**把文字转成视觉：**
+- 3 项以上的列表 → **带图标的卡片**（模式卡、功能卡）
+- 一连串步骤 → **带箭头的流程图** 或 **编号步骤卡**
+- “组件 A 和组件 B 通信” → **动态数据流** 或 **群聊可视化**
+- “这个文件负责 X，那个文件负责 Y” → **带注释的可视文件树** 或 **图标 + 单句徽章**
+- 解释一段代码在做什么 → **代码↔白话解释对照块**（而不是写一段描述代码的文字）
+- 比较两种方案 → **左右并排的对照列**，形成直观视觉反差
+
+**视觉呼吸感：**
+- 元素之间使用充足间距（section 之间用 `--space-8` 到 `--space-12`）
+- 在全宽视觉内容和窄文字块之间交替，形成节奏
+- 每个模块都应该至少有一个“主视觉”——一个能在一眼之间把核心概念讲清楚的图、动画或交互元素
+
+### 代码 ↔ 白话解释对照
+
+每个代码片段都要配一个左右并排的白话翻译。左侧面板：项目中的真实代码，带语法高亮。右侧面板：逐行用白话解释每一行在做什么。这对非技术学习者来说是最有价值的教学工具。
+
+**关键：代码绝不能出现横向滚动条。** 所有代码都必须使用 `white-space: pre-wrap`，让长行自动换行，而不是横向滚动。这是一门面向非技术人群的课程，不是 IDE —— 可读性比保留原始缩进形态更重要。
+
+**关键：必须原样使用原始代码。** 永远不要修改、简化或裁剪代码库中的片段。学习者应该能够打开真实文件，并看到和课程里学到的完全相同的代码——这会建立信任。与其为了变短而改代码，不如去**选择**代码库中那些天然短小、有力的片段（5-10 行），用来清晰展示某个概念。每个代码库里都有这种紧凑、自包含的瞬间——去找它们，而不是去肢解更长的函数。
+
+### 每屏只讲一个概念
+
+不要堆文字墙。模块内的每个屏幕只讲一个想法。如果空间不够，就加一个新屏，而不是往同一屏里硬塞。
+
+### 先用比喻建立直觉，再回到真实代码
+
+每个新概念都先用日常生活中的比喻引入。紧接着立刻落地：“在我们的代码里，它长这样……” 比喻负责建立直觉，代码负责让它落在现实中。
+
+**关键：不要重复使用旧比喻。** 不要什么都默认成“餐厅”——这是最常见也最偷懒的做法。每个概念都值得拥有一个和它本身天然契合的比喻。数据库像带卡片目录的图书馆。认证像门口查证件的保安。事件循环像空中交通管制员。消息传递像邮政系统。API 限流像一个有人数上限的夜店。挑选那个最能让概念“瞬间讲通”的比喻，而不是那个最容易想到的。如果你发现自己在一门课程里第二次使用“餐厅”或“厨房”，就停下来重新想。
+
+### 通过“追踪过程”来学习
+
+跟着学习者在应用里每天都会做的真实动作，端到端追踪到底发生了什么——“你知道你平时点的那个按钮吗？下面来看看点下去之后，你的数据一路经过了哪些地方……” 这种方式之所以有效，是因为学习者**已经体验过结果**了——现在他们是在看这台机器的幕后纪录片。
+
+### 让内容更容易记住
+
+使用 “aha!” 提示框强调通用的计算机科学洞见。在自然的地方加入一点幽默（不要硬来）。赋予组件一点人格——它们是故事里的“角色”，而不是图上的抽象盒子。
+
+### 术语表提示——不让任何术语掉队
+
+每个技术术语（API、DOM、callback、middleware 等）在每个模块**第一次出现时**，都要加带虚线下划线的提示。桌面端悬停、移动端点击后，显示一段 1-2 句的白话定义。学习者不应该被迫离开页面去 Google 一个词。这是“口头上说面向非技术人”与“真正做到了面向非技术人”之间的差别。
+
+**对提示词要非常激进。** 只要有 1% 的可能非技术人员不知道这个词，就给它加提示。包括：
+- 他们可能不认识的软件名（Blender、GIMP、Audacity 等）
+- 开发者日常术语（REPL、JSON、flag、CLI、API、SDK 等）
+- 编程概念（function、variable、dictionary、class、module 等）
+- 基础设施术语（PATH、pip、namespace、entry point 等）
+- 缩写词——**第一次出现时必须加提示**
+
+**词汇本身就是学习内容。** 课程的核心目标之一，就是让学习者掌握与 AI 编程代理沟通时真正需要的准确术语。每个 tooltip 都应该教会他们这个词如何被“拿来使用”——例如：“**flag** 是你加在命令后面的一个选项，用来改变命令的行为——比如加上 `--json`，就能得到结构化数据，而不是纯文本。和 AI 对话时，你可以说：‘给这个命令加一个 verbose 输出的 flag。’”
+
+**鼠标样式：** 对术语使用 `cursor: pointer`（不要用 `cursor: help`）。问号光标显得太生硬，pointer 更像一个可以点开的友好交互。
+
+**Tooltip 被裁剪的问题：** 翻译块等容器经常有 `overflow: hidden`，会把 tooltip 裁掉。解决办法是：tooltip 的 JS 必须使用 `position: fixed`，并通过 `getBoundingClientRect()` 计算坐标，而不是依赖容器内部的 CSS `position: absolute`。tooltip 应该追加到 `document.body`，而不是放在术语元素内部。这样就不会被任何祖先元素的 overflow 裁剪。
+
+### 测验要考“会不会用”，不是“记不记得”
+
+学习的目标是实际应用——看你能不能把学到的知识拿去解决新问题，而不是背定义。因此，测验要验证的是：学习者能不能把所学内容用到新的场景里，而不是复述一句概念解释。
+
+**什么值得考（按价值排序）：**
+1. **“你会怎么做？”情景题** —— 给出一个学习者没见过的新场景，要求他们应用刚学到的东西。例如：“你想加一个‘收藏’功能。你需要改哪些文件？”这是最高价值的题型。
+2. **调试场景题** —— “用户反馈 X 坏了。根据你刚学的内容，你会先去哪里查？”这考的是他们是否理解架构，而不是是否记住了文件名。
+3. **架构决策题** —— “如果你从零开始做一个类似应用，这段逻辑你会放前端还是后端？为什么？”这考的是他们是否理解设计背后的*理由*。
+4. **流程追踪题** —— “当用户执行 X 时，数据会经过哪些地方？”这考的是他们能不能顺着流程走下去。
+
+**哪些不要考：**
+- 定义题（“API 是什么缩写？”）——术语表 tooltip 才是干这个的
+- 文件名回忆题（“哪个文件负责 X？”）——没人靠背文件名工作
+- 语法细节题（“fetch 调用应该怎么写？”）——这不是编程训练营
+- 任何只要向上滚一滚、抄一抄就能答出来的题——那是在考滚动能力，不是在考理解
+
+**测验语气：**
+- 错误答案要配鼓励性、非评判式解释（“还差一点——原因在这里……”）
+- 正确答案要简短强化背后的原则（“没错！这是因为……”）
+- 不要惩罚式、不要分数导向。不要写“你答对了 3/5！”——测验是思考练习，不是考试
+- 错题解释应该教会用户新东西，而不是只说“错了，正确答案是 B”
+
+**测验数量：** 每个模块一个，放在该模块末尾，确保学习者已经先看完所有内容。每个测验 3-5 题。每一道题都应该让学习者停下来**认真想一想**，而不是一眼就能选出答案。
+
+**如何判断哪些概念值得出题：** 优先考那些在真实实践里确实有帮助的东西——架构理解（“这段逻辑为什么放在这里？”）、调试直觉（“什么原因会导致这种症状？”）和决策能力（“这里的权衡是什么？”）。如果一个概念不能帮助别人调试问题、指挥 AI 助手，或做出架构决策，那它就不值得被拿来出题。
 
 ---
 
-## Gotchas — Common Failure Points
+## 设计气质
 
-These are real problems encountered when building courses. Check every one before considering a course complete.
+视觉设计应该像一本**漂亮的开发者笔记本**——温暖、友好，而且有鲜明辨识度。完整的令牌系统请参考 `references/design-system.md`，但以下原则不可妥协：
 
-### Tooltip Clipping
-Translation blocks use `overflow: hidden` for code wrapping. If tooltips use `position: absolute` inside the term element, they get clipped by the container. **Fix:** Tooltips must use `position: fixed` and be appended to `document.body`. Calculate position from `getBoundingClientRect()`. This is already specified in the reference files but is the #1 bug that appears in every build.
-
-### Not Enough Tooltips
-The most common failure is under-tooltipping. Non-technical learners don't know terms like REPL, JSON, flag, entry point, PATH, pip, namespace, function, class, module, PR, E2E, or even software names like Blender/GIMP. **Rule of thumb:** if a term wouldn't appear in everyday conversation with a non-technical friend, tooltip it. Err heavily on the side of too many. BUT: don't tooltip terms the user already knows well from their domain (e.g., AI/ML concepts for someone in AI).
-
-### Walls of Text
-The course looks like a textbook instead of an infographic. This happens when you write more than 2-3 sentences in a row without a visual break. Every screen must be at least 50% visual. Convert any list of 3+ items into cards, any sequence into step cards or flow diagrams, any code explanation into a code↔English translation block.
-
-### Recycled Metaphors
-Using "restaurant" or "kitchen" for everything. Every module needs its own metaphor that feels inevitable for that specific concept. If you catch yourself reaching for the same metaphor twice, stop and find one that fits the concept organically.
-
-### Code Modifications
-Trimming, simplifying, or "cleaning up" code snippets from the codebase. The learner should be able to open the real file and see the exact same code. Instead of editing code to be shorter, *choose* naturally short snippets (5-10 lines) from the codebase that illustrate the point.
-
-### Quiz Questions That Test Memory
-Asking "What does API stand for?" or "Which file handles X?" — those test recall, not understanding. Every quiz question should present a new scenario the learner hasn't seen and ask them to *apply* what they learned.
-
-### Scroll-Snap Mandatory
-Using `scroll-snap-type: y mandatory` traps users inside long modules. Always use `proximity`.
-
-### Module Quality Degradation
-Trying to write all modules in one pass causes later modules to be thin and rushed. Build one module at a time and verify each before moving on.
-
-### Missing Interactive Elements
-A module with only text and code blocks, no interactivity. Every module needs at least one of: quiz, data flow animation, group chat, architecture diagram, drag-and-drop. These aren't decorations — they're how non-technical learners actually process information.
+- **温暖色盘**：偏米白的背景（像旧纸），暖灰色，**不要**冷白或蓝白
+- **大胆强调色**：只选一个自信的强调色（朱红、珊瑚、青蓝都可以——**不要**紫色渐变）
+- **有个性的排版**：标题使用有性格的展示字体（Bricolage Grotesque 或类似的粗几何字体——**绝不要**用 Inter、Roboto、Arial 或 Space Grotesk）。正文使用干净的无衬线（如 DM Sans）。代码使用 JetBrains Mono。
+- **充足留白**：模块要能“呼吸”。每屏最多 3-4 段短文字。
+- **交替背景**：奇偶模块交替使用两种暖色背景，形成视觉节奏
+- **深色代码块**：像 IDE 一样，使用受 Catppuccin 启发的语法高亮，背景为深靛灰 `#1E1E2E`
+- **有层次但不生硬**：使用柔和的暖色阴影，绝不要黑色投影
 
 ---
 
-## Reference Files
+## 常见坑点——最容易失败的地方
 
-The `references/` directory contains detailed implementation specs. Read them when you reach the relevant phase:
+这些都是真实出现过的问题。在你认为课程已经完成之前，务必逐一检查。
 
-- **`references/design-system.md`** — Complete CSS custom properties, color palette, typography scale, spacing system, shadows, animations, scrollbar styling. Read this before writing any CSS.
-- **`references/interactive-elements.md`** — Implementation patterns for every interactive element: drag-and-drop quizzes, multiple-choice quizzes, code↔English translations, group chat animations, message flow visualizations, architecture diagrams, pattern cards, callout boxes. Read this before building any interactive elements.
+### Tooltip 被裁剪
+翻译块为了处理代码换行，会使用 `overflow: hidden`。如果 tooltip 在术语元素内部使用 `position: absolute`，它就会被容器裁掉。**解决方式：** tooltip 必须使用 `position: fixed`，并追加到 `document.body`；位置通过 `getBoundingClientRect()` 计算。这在参考文件里已经写明了，但它仍然是每次构建中最常出现的 bug。
+
+### Tooltip 不够多
+最常见的问题就是提示词加得太少。非技术学习者并不知道 REPL、JSON、flag、entry point、PATH、pip、namespace、function、class、module、PR、E2E，甚至像 Blender/GIMP 这类软件名。**经验法则：** 只要一个词不太可能出现在你和非技术朋友的日常聊天里，就给它加 tooltip。但也要注意：不要给用户在其专业领域里已经非常熟悉的词加无意义提示（例如，对 AI 从业者讲 AI/ML 概念时）。
+
+### 文字墙
+课程看起来像一本教科书，而不是信息图。通常这是因为你连续写了超过 2-3 句，却没有用视觉元素打断。每个屏幕至少 50% 必须是视觉内容。3 项以上列表变卡片，步骤变流程卡，代码解释变代码↔白话对照块。
+
+### 重复使用比喻
+什么都拿“餐厅”或“厨房”来比喻。每个模块都应该有一个和当前概念天然契合的比喻。如果你发现自己第二次想用同一个比喻，就停下来，重新找一个更贴合概念本身的。
+
+### 修改代码片段
+擅自裁剪、简化或“清理”代码片段。学习者应该能打开真实代码库，并看到和课程里完全一样的代码。与其改短代码，不如去**挑选**代码库里天然短小（5-10 行）且足够说明问题的片段。
+
+### 测验变成记忆题
+例如“API 代表什么？”或“哪个文件负责 X？”——这在考记忆，不是在考理解。每道测验题都应该提供一个学习者之前没见过的新场景，让他们把刚学到的东西**应用**进去。
+
+### scroll-snap 用了 mandatory
+如果用 `scroll-snap-type: y mandatory`，用户会被困在长模块里。永远使用 `proximity`。
+
+### 模块质量后程下滑
+试图一口气把所有模块都写完，通常会导致后面几个模块越来越薄、越来越赶。应该一次做一个模块，并在进入下一个之前确认它的质量。
+
+### 缺少交互元素
+模块里只有文字和代码块，没有任何交互。每个模块都至少需要以下其中一种：测验、数据流动画、群聊、架构图、拖拽交互。这些不是装饰，它们是非技术学习者真正吸收内容的方式。
+
+---
+
+## 参考文件
+
+`references/` 目录包含详细的实现说明。在进入相关阶段时请阅读对应文件：
+
+- **`references/design-system.md`** —— 完整的 CSS 自定义属性、颜色盘、排版比例、间距系统、阴影、动画、滚动条样式。在写任何 CSS 之前先读它。
+- **`references/interactive-elements.md`** —— 每种交互元素的实现模式：拖拽测验、多选测验、代码↔白话解释、群聊动画、消息流可视化、架构图、模式卡片、提示框等。在构建交互元素之前先读它。
